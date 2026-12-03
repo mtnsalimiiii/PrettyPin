@@ -2,6 +2,7 @@ from rest_framework import serializers
 
 from accounts.validators import normalize_iran_phone
 from core.validators import validate_iran_phone
+from .models import Address
 
 
 class SendOTPSerializer(serializers.Serializer):
@@ -37,3 +38,11 @@ class RegisterSerializer(serializers.Serializer):
         if CustomUser.objects.filter(phone_number=normalized).exists():
             raise serializers.ValidationError("این شماره موبایل قبلاً ثبت‌نام کرده است")
         return value
+
+class AddressSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Address
+        fields = [
+            'id', 'title', 'formatted_address', 'latitude', 'longitude',
+            'plaque', 'unit', 'postal_code', 'is_default',
+        ]
